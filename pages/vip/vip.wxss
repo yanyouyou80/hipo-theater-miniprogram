@@ -1,0 +1,215 @@
+/* pages/vip/vip.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #1a1a2e;
+  padding: 16px;
+  position: relative;
+}
+
+/* 返回按钮 */
+.back-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+}
+
+/* VIP头部 */
+.vip-header {
+  margin-bottom: 32px;
+  padding-top: 24px;
+}
+
+.vip-card {
+  background: linear-gradient(135deg, #4a4a6a 0%, #1a1a2e 100%);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 204, 51, 0.3);
+}
+
+.vip-content {
+  position: relative;
+  z-index: 1;
+}
+
+.vip-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.vip-subtitle {
+  font-size: 13px;
+  color: #a0a0b0;
+}
+
+.vip-bg-icon {
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  opacity: 0.1;
+}
+
+/* 套餐选择 */
+.packages-section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.packages-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.package-item {
+  background-color: #2d2d44;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 16px 8px;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.package-item.active {
+  border-color: #f97316;
+  background-color: rgba(249, 115, 22, 0.1);
+}
+
+.best-tag {
+  position: absolute;
+  top: -10px;
+  background: linear-gradient(135deg, #ff6b35 0%, #f97316 100%);
+  color: #ffffff;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.package-name {
+  font-size: 12px;
+  color: #a0a0b0;
+  margin-top: 8px;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.price-sign {
+  font-size: 12px;
+}
+
+.price-num {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.price-original {
+  font-size: 10px;
+  color: #666666;
+  text-decoration: line-through;
+}
+
+.package-tip {
+  font-size: 10px;
+  color: #f97316;
+  background-color: rgba(249, 115, 22, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* 开通按钮 */
+.btn-section {
+  margin-bottom: 32px;
+}
+
+.open-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+}
+
+/* 会员特权 */
+.privileges-section {
+  margin-bottom: 32px;
+}
+
+.privileges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.privilege-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #23233d;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.privilege-icon {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 204, 51, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.privilege-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.privilege-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.privilege-desc {
+  font-size: 11px;
+  color: #a0a0b0;
+}
+
+/* 协议 */
+.agreement-section {
+  text-align: center;
+  padding-bottom: 32px;
+}
+
+.agreement-text {
+  font-size: 11px;
+  color: #666666;
+}
+
+.agreement-link {
+  font-size: 11px;
+  color: #f97316;
+}

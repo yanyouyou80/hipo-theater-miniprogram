@@ -1,0 +1,34 @@
+<!--pages/comment/comment.wxml-->
+<view class="container">
+  <view class="comment-header">
+    <text class="comment-count">全部评论 128</text>
+  </view>
+  
+  <view class="comment-list">
+    <view class="comment-item" wx:for="{{[1,2,3,4,5]}}" wx:key="*this">
+      <image class="avatar" src="https://picsum.photos/80/80?random={{item}}" />
+      <view class="comment-content">
+        <view class="comment-top">
+          <text class="username">用户{{item}}</text>
+          <text class="time">2小时前</text>
+        </view>
+        <text class="text">这个短剧太好看了！强烈推荐！</text>
+        <view class="comment-actions">
+          <view class="action">
+            <icon type="waiting" size="16" color="#a0a0b0" />
+            <text>{{item * 12}}</text>
+          </view>
+          <view class="action">
+            <icon type="info" size="16" color="#a0a0b0" />
+            <text>回复</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="comment-input-box">
+    <input class="comment-input" placeholder="说点什么..." />
+    <button class="send-btn">发送</button>
+  </view>
+</view>

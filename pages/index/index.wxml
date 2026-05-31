@@ -1,0 +1,98 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar" bindtap="goToSearch">
+    <view class="search-input">
+      <icon class="icon" type="search" size="16" color="#a0a0b0"/>
+      <text class="placeholder">搜索你喜欢的短剧...</text>
+    </view>
+    <view class="notification-icon">
+      <icon type="info" size="20" color="#ffffff"/>
+      <view class="badge"></view>
+    </view>
+  </view>
+
+  <!-- 分类Tab -->
+  <scroll-view class="category-tabs scroll-hide" scroll-x="true" show-scrollbar="{{false}}">
+    <view 
+      class="tab-item {{currentTab === index ? 'active' : ''}}" 
+      wx:for="{{categories}}" 
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >
+      {{item}}
+    </view>
+  </scroll-view>
+
+  <!-- 内容区域 -->
+  <scroll-view 
+    class="content-scroll" 
+    scroll-y="true" 
+    refresher-enabled="true"
+    refresher-triggered="{{isRefreshing}}"
+    bindrefresherrefresh="onRefresh"
+    bindscrolltolower="loadMore"
+  >
+    <!-- 热门榜单 -->
+    <view class="hot-section">
+      <view class="section-header">
+        <text class="section-title">热门榜单</text>
+        <text class="section-more">查看全部 ></text>
+      </view>
+      <scroll-view class="hot-list scroll-hide" scroll-x="true">
+        <view 
+          class="hot-item" 
+          wx:for="{{hotList}}" 
+          wx:key="id"
+          data-drama="{{item}}"
+          bindtap="goToPlayer"
+        >
+          <view class="hot-poster">
+            <image class="poster-img" src="{{item.cover}}" mode="aspectFill"/>
+            <view class="hot-badge" style="background-color: {{index === 0 ? '#f97316' : '#666666'}}">
+              TOP {{index + 1}}
+            </view>
+          </view>
+          <text class="hot-title">{{item.title}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 推荐流 -->
+    <view class="recommend-section">
+      <view 
+        class="recommend-item" 
+        wx:for="{{recommendList}}" 
+        wx:key="id"
+        data-drama="{{item}}"
+        bindtap="goToPlayer"
+      >
+        <view class="recommend-poster">
+          <image class="poster-img" src="{{item.cover}}" mode="aspectFill"/>
+          <view class="poster-overlay"></view>
+          <view class="poster-info">
+            <text class="drama-title">{{item.title}}</text>
+            <text class="drama-desc">{{item.desc}}</text>
+          </view>
+          <view class="poster-actions">
+            <view class="action-item">
+              <icon type="waiting" size="28" color="#ffffff"/>
+              <text class="action-count">{{item.likeCount}}</text>
+            </view>
+            <view class="action-item">
+              <icon type="success_no_circle" size="28" color="#ffffff"/>
+              <text class="action-count">{{item.starCount}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-footer">
+      <text wx:if="{{isLoading}}">加载中...</text>
+      <text wx:if="{{noMore}}">没有更多了</text>
+    </view>
+  </scroll-view>
+</view>

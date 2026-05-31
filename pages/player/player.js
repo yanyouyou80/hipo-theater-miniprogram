@@ -1,0 +1,347 @@
+// pages/player/player.js
+const app = getApp();
+
+Page({
+  data: {
+    dramaId: '',
+    dramaTitle: '',
+    dramaCover: '',
+    currentEpisode: 1,
+    totalEpisodes: 60,
+    episodeList: [],
+    isPlaying: true,
+    showControls: true,
+    currentTime: '00:00',
+    totalTime: '03:00',
+    progressPercent: 0,
+    playSpeed: 1.5,
+    speedOptions: [0.75, 1.0, 1.5, 2.0],
+    videoQuality: '720P',
+    autoPlay: true,
+    isLiked: false,
+    isFavorited: false,
+    likeCount: '1.2万',
+    starCount: '4562',
+    showEpisodeModal: false,
+    showSettingsModal: false,
+    controlTimer: null,
+    videoSrc: '',
+    videoContext: null,
+    videoDuration: 180
+  },
+
+  onLoad(options) {
+    const { id, title, cover } = options;
+    
+    // 生成剧集列表
+    const episodeList = [];
+    for (let i = 1; i <= 60; i++) {
+      episodeList.push(i);
+    }
+    
+    // 检查是否已收藏
+    const isFavorited = app.isFavorite(id);
+    
+    this.setData({
+      dramaId: id,
+      dramaTitle: decodeURIComponent(title || '短剧'),
+      dramaCover: decodeURIComponent(cover || ''),
+      episodeList: episodeList,
+      isFavorited: isFavorited
+    });
+    
+    // 初始化视频
+    this.initVideo();
+    
+    // 自动隐藏控制栏
+    this.startControlTimer();
+  },
+
+  onReady() {
+    // 创建视频上下文
+    const videoContext = wx.createVideoContext('dramaVideo', this);
+    this.setData({ videoContext });
+  },
+
+  onUnload() {
+    if (this.data.controlTimer) {
+      clearTimeout(this.data.controlTimer);
+    }
+    if (this.data.videoContext) {
+      this.data.videoContext.pause();
+    }
+  },
+
+  // 初始化视频源
+  initVideo() {
+    // 示例视频源，实际使用时替换为真实视频地址
+    const videoUrl = 'https://media.w3.org/2010/05/sintel/trailer.mp4';
+    this.setData({ videoSrc: videoUrl });
+  },
+
+  // 控制栏计时器
+  startControlTimer() {
+    if (this.data.controlTimer) {
+      clearTimeout(this.data.controlTimer);
+    }
+    
+    const timer = setTimeout(() => {
+      this.setData({ showControls: false });
+    }, 3000);
+    
+    this.setData({ controlTimer: timer });
+  },
+
+  // 切换控制栏显示并暂停/播放
+  toggleControls(e) {
+    // 检查是否点击的是控制栏按钮，如果是则不切换播放状态
+    if (e && e.currentTarget) {
+      const className = e.currentTarget.className || '';
+      if (className.includes('control') || className.includes('play') || 
+          className.includes('bottom-controls') || className.includes('progress-bar')) {
+        const newShowControls = !this.data.showControls;
+        this.setData({ showControls: newShowControls });
+        if (newShowControls) {
+          this.startControlTimer();
+        }
+        return;
+      }
+    }
+    
+    // 点击其他区域，切换控制栏显示并切换播放状态
+    const { isPlaying, videoContext, showControls } = this.data;
+    
+    if (videoContext) {
+      if (isPlaying) {
+        videoContext.pause();
+      } else {
+        videoContext.play();
+      }
+    }
+    this.setData({ 
+      isPlaying: !isPlaying,
+      showControls: true
+    });
+    this.startControlTimer();
+  },
+
+  // 播放/暂停
+  togglePlay() {
+    const { isPlaying, videoContext } = this.data;
+    if (videoContext) {
+      if (isPlaying) {
+        videoContext.pause();
+      } else {
+        videoContext.play();
+      }
+    }
+    this.setData({ isPlaying: !isPlaying });
+  },
+
+  // 视频播放事件
+  onVideoPlay() {
+    this.setData({ isPlaying: true });
+  },
+
+  // 视频暂停事件
+  onVideoPause() {
+    this.setData({ isPlaying: false });
+  },
+
+  // 视频时间更新事件
+  onVideoTimeUpdate(e) {
+    const { currentTime, duration } = e.detail;
+    const durationFixed = duration || this.data.videoDuration;
+    
+    // 更新进度
+    const progressPercent = (currentTime / durationFixed) * 100;
+    const currentTimeStr = this.formatTime(currentTime);
+    const totalTimeStr = this.formatTime(durationFixed);
+    
+    this.setData({
+      currentTime: currentTimeStr,
+      totalTime: totalTimeStr,
+      progressPercent: progressPercent,
+      videoDuration: durationFixed
+    });
+  },
+
+  // 视频播放结束
+  onVideoEnded() {
+    if (this.data.autoPlay && this.data.currentEpisode < this.data.totalEpisodes) {
+      this.nextEpisode();
+    } else {
+      this.setData({ isPlaying: false });
+    }
+  },
+
+  // 视频加载错误
+  onVideoError(e) {
+    console.error('视频加载失败:', e);
+    wx.showToast({
+      title: '视频加载失败',
+      icon: 'none'
+    });
+  },
+
+  // 时间格式化
+  formatTime(seconds) {
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  },
+
+  // 上一集
+  prevEpisode() {
+    if (this.data.currentEpisode > 1) {
+      const newEpisode = this.data.currentEpisode - 1;
+      this.setData({
+        currentEpisode: newEpisode,
+        progressPercent: 0,
+        currentTime: '00:00'
+      });
+      // 这里可以根据新剧集加载对应的视频地址
+      // this.loadVideoForEpisode(newEpisode);
+    } else {
+      // 当前是第一集，弹出提示
+      wx.showToast({
+        title: '当前已是第一集哟',
+        icon: 'none',
+        duration: 2000
+      });
+    }
+  },
+
+  // 下一集
+  nextEpisode() {
+    if (this.data.currentEpisode < this.data.totalEpisodes) {
+      const newEpisode = this.data.currentEpisode + 1;
+      this.setData({
+        currentEpisode: newEpisode,
+        progressPercent: 0,
+        currentTime: '00:00'
+      });
+      // 这里可以根据新剧集加载对应的视频地址
+      // this.loadVideoForEpisode(newEpisode);
+    }
+  },
+
+  // 点赞
+  toggleLike() {
+    this.setData({ isLiked: !this.data.isLiked });
+  },
+
+  // 收藏
+  toggleFavorite() {
+    const drama = {
+      id: this.data.dramaId,
+      title: this.data.dramaTitle,
+      cover: this.data.dramaCover
+    };
+    
+    const isFavorited = app.toggleFavorite(drama);
+    this.setData({ isFavorited: isFavorited });
+  },
+
+  // 分享
+  share() {
+    wx.showToast({
+      title: '分享功能',
+      icon: 'none'
+    });
+  },
+
+  // 返回
+  goBack() {
+    wx.navigateBack();
+  },
+
+  // 显示选集
+  showEpisodeSelector() {
+    this.setData({ showEpisodeModal: true });
+  },
+
+  // 隐藏选集
+  hideEpisodeSelector() {
+    this.setData({ showEpisodeModal: false });
+  },
+
+  // 选择剧集
+  selectEpisode(e) {
+    const episode = e.currentTarget.dataset.episode;
+    
+    if (episode > 5) {
+      // 付费剧集提示
+      wx.showModal({
+        title: '提示',
+        content: '该集为付费内容，是否开通会员解锁全集？',
+        confirmText: '开通会员',
+        cancelText: '看广告',
+        success: (res) => {
+          if (res.confirm) {
+            this.goToVip();
+          } else {
+            wx.showToast({
+              title: '广告加载中...',
+              icon: 'none'
+            });
+          }
+        }
+      });
+      return;
+    }
+    
+    this.setData({
+      currentEpisode: episode,
+      showEpisodeModal: false,
+      progressPercent: 0,
+      currentTime: '00:00'
+    });
+  },
+
+  // 显示设置
+  showSettings() {
+    this.setData({ showSettingsModal: true });
+  },
+
+  // 隐藏设置
+  hideSettings() {
+    this.setData({ showSettingsModal: false });
+  },
+
+  // 改变播放速度
+  changeSpeed(e) {
+    const speed = e.currentTarget.dataset.speed;
+    const { videoContext } = this.data;
+    if (videoContext) {
+      videoContext.playbackRate(speed);
+    }
+    this.setData({ playSpeed: speed });
+  },
+
+  // 改变画质
+  changeQuality(e) {
+    const quality = e.currentTarget.dataset.quality;
+    this.setData({ videoQuality: quality });
+    // 这里可以根据画质加载不同分辨率的视频源
+    // this.loadVideoByQuality(quality);
+  },
+
+  // 切换自动连播
+  toggleAutoPlay() {
+    this.setData({ autoPlay: !this.data.autoPlay });
+  },
+
+  // 跳转到VIP页
+  goToVip() {
+    this.setData({ showEpisodeModal: false });
+    wx.navigateTo({
+      url: '/pages/vip/vip'
+    });
+  },
+
+  // 阻止事件冒泡
+  stopPropagation() {
+    // 空函数，用于阻止事件冒泡
+  }
+});

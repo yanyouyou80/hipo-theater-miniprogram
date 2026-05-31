@@ -1,0 +1,107 @@
+<!--pages/vip/vip.wxml-->
+<view class="container">
+  <!-- 返回按钮 -->
+  <view class="back-btn" bindtap="goBack">
+    <icon type="cancel" size="28" color="#ffffff"/>
+  </view>
+
+  <!-- VIP卡片 -->
+  <view class="vip-header">
+    <view class="vip-card">
+      <view class="vip-content">
+        <view class="vip-title-row">
+          <icon type="success" size="24" color="#ffcc33"/>
+          <text class="text-vip">河马超级VIP</text>
+        </view>
+        <text class="vip-subtitle">尊享海量短剧免费看，高清无广告</text>
+      </view>
+      <icon type="success" size="120" color="#ffcc33" class="vip-bg-icon"/>
+    </view>
+  </view>
+
+  <!-- 套餐选择 -->
+  <view class="packages-section">
+    <text class="section-title">选择会员套餐</text>
+    <view class="packages-list">
+      <view class="package-item" bindtap="selectPackage" data-index="0">
+        <text class="package-name">连续包月</text>
+        <view class="price-row">
+          <text class="price-sign">¥</text>
+          <text class="price-num">19.9</text>
+        </view>
+        <view class="package-tip">首月特惠</view>
+      </view>
+      <view class="package-item active" bindtap="selectPackage" data-index="1">
+        <view class="best-tag">最划算</view>
+        <text class="package-name">连续包年</text>
+        <view class="price-row">
+          <text class="price-sign">¥</text>
+          <text class="price-num">99</text>
+        </view>
+        <text class="price-original">¥198</text>
+      </view>
+      <view class="package-item" bindtap="selectPackage" data-index="2">
+        <text class="package-name">连续包季</text>
+        <view class="price-row">
+          <text class="price-sign">¥</text>
+          <text class="price-num">49.9</text>
+        </view>
+        <text class="package-tip">省30%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开通按钮 -->
+  <view class="btn-section">
+    <button class="open-btn btn-primary" bindtap="openVip">立即开通</button>
+  </view>
+
+  <!-- 会员特权 -->
+  <view class="privileges-section">
+    <text class="section-title">会员特权</text>
+    <view class="privileges-grid">
+      <view class="privilege-item">
+        <view class="privilege-icon">
+          <icon type="success" size="20" color="#ffcc33"/>
+        </view>
+        <view class="privilege-info">
+          <text class="privilege-name">独家剧集</text>
+          <text class="privilege-desc">全站短剧免费看</text>
+        </view>
+      </view>
+      <view class="privilege-item">
+        <view class="privilege-icon">
+          <icon type="success" size="20" color="#ffcc33"/>
+        </view>
+        <view class="privilege-info">
+          <text class="privilege-name">高清画质</text>
+          <text class="privilege-desc">尊享1080P视听</text>
+        </view>
+      </view>
+      <view class="privilege-item">
+        <view class="privilege-icon">
+          <icon type="success" size="20" color="#ffcc33"/>
+        </view>
+        <view class="privilege-info">
+          <text class="privilege-name">免广告</text>
+          <text class="privilege-desc">拒绝打扰畅快看</text>
+        </view>
+      </view>
+      <view class="privilege-item">
+        <view class="privilege-icon">
+          <icon type="success" size="20" color="#ffcc33"/>
+        </view>
+        <view class="privilege-info">
+          <text class="privilege-name">专属客服</text>
+          <text class="privilege-desc">优先解决问题</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 协议提示 -->
+  <view class="agreement-section">
+    <text class="agreement-text">开通即表示同意</text>
+    <text class="agreement-link">《会员服务协议》</text>
+  </view>
+</view>

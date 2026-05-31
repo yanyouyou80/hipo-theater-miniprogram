@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/player/player",
+    "pages/category/category",
+    "pages/profile/profile",
+    "pages/favorite/favorite",
+    "pages/vip/vip",
+    "pages/settings/settings",
+    "pages/comment/comment"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "navigationBarTitleText": "河马剧场",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#1a1a2e",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#a0a0b0",
+    "selectedColor": "#ff6b35",
+    "backgroundColor": "#1a1a2e",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/category/category",
+        "text": "分类"
+      },
+      {
+        "pagePath": "pages/favorite/favorite",
+        "text": "追剧"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userInfo": {
+      "desc": "用于完善用户资料"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}

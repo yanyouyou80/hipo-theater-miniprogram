@@ -1,0 +1,202 @@
+<!--pages/player/player.wxml-->
+<view class="player-container">
+  <!-- 视频播放区域 -->
+  <view class="video-area" bindtap="toggleControls">
+    <!-- 真实视频组件 -->
+    <video
+      id="dramaVideo"
+      class="video-player"
+      src="{{videoSrc}}"
+      autoplay="{{isPlaying}}"
+      loop="{{false}}"
+      show-center-play-btn="{{false}}"
+      show-play-btn="{{false}}"
+      show-screen-lock-button="{{false}}"
+      enable-progress-gesture="{{false}}"
+      object-fit="cover"
+      direction="0"
+      bindplay="onVideoPlay"
+      bindpause="onVideoPause"
+      bindtimeupdate="onVideoTimeUpdate"
+      bindended="onVideoEnded"
+      binderror="onVideoError"
+    />
+    <!-- 备用背景（视频加载失败时显示） -->
+    <image class="bg-image" src="{{dramaCover}}" mode="aspectFill"/>
+    <view class="bg-overlay"></view>
+    
+    <!-- 顶部导航栏 -->
+    <view class="top-nav" style="opacity: {{showControls ? 1 : 0}}">
+      <view class="nav-left" bindtap="goBack">
+        <icon type="cancel" size="32" color="#ffffff"/>
+      </view>
+      <view class="nav-center">
+        <text class="drama-name">{{dramaTitle}}</text>
+        <view class="vip-badge">VIP</view>
+        <text class="episode-info">第 {{currentEpisode}} 集</text>
+      </view>
+      <view class="nav-right">
+        <icon type="info" size="24" color="#ffffff" bindtap="showSettings"/>
+        <icon type="waiting_circle" size="24" color="#ffffff" style="margin-left: 16px;"/>
+      </view>
+    </view>
+    
+    <!-- 右侧互动按钮 -->
+    <view class="right-actions">
+      <view class="action-btn" bindtap="toggleLike">
+        <icon type="{{isLiked ? 'success' : 'waiting'}}" size="28" color="{{isLiked ? '#f97316' : '#ffffff'}}"/>
+        <text class="action-text">{{likeCount}}</text>
+      </view>
+      <view class="action-btn" bindtap="toggleFavorite">
+        <icon type="{{isFavorited ? 'success' : 'success_no_circle'}}" size="28" color="{{isFavorited ? '#f97316' : '#ffffff'}}"/>
+        <text class="action-text">{{starCount}}</text>
+      </view>
+      <view class="action-btn" bindtap="share">
+        <icon type="warn" size="26" color="#ffffff"/>
+        <text class="action-text">分享</text>
+      </view>
+    </view>
+    
+    <!-- 底部控制栏 -->
+    <view class="bottom-controls" style="opacity: {{showControls ? 1 : 0}}">
+      <!-- 进度条 -->
+      <view class="progress-bar">
+        <text class="time-text">{{currentTime}}</text>
+        <view class="progress-track">
+          <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+          <view class="progress-thumb" style="left: {{progressPercent}}%"></view>
+        </view>
+        <text class="time-text">{{totalTime}}</text>
+      </view>
+      
+      <!-- 控制按钮 -->
+      <view class="control-buttons">
+        <view class="control-btn prev-btn" bindtap="prevEpisode">
+          <text class="arrow-icon">‹</text>
+        </view>
+        <view class="play-btn" bindtap="togglePlay">
+          <view class="play-icon" wx:if="{{!isPlaying}}">
+            <text class="play-triangle">▶</text>
+          </view>
+          <view class="pause-icon" wx:else>
+            <text class="pause-bar">❚</text>
+            <text class="pause-bar">❚</text>
+          </view>
+        </view>
+        <view class="control-btn next-btn" bindtap="nextEpisode">
+          <text class="arrow-icon">›</text>
+        </view>
+        <view class="control-btn" style="margin-left: auto;" bindtap="showSettings">
+          <text class="speed-text">{{playSpeed}}x</text>
+        </view>
+        <view class="episode-btn" bindtap="showEpisodeSelector">
+          <icon type="list" size="16" color="#ffffff"/>
+          <text class="episode-text">选集</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 自动播放提示 -->
+    <view class="auto-play-indicator">
+      <view class="pulse-dot"></view>
+      <text class="auto-play-text">自动播放中</text>
+    </view>
+  </view>
+  
+  <!-- 选集弹窗 -->
+  <view class="modal-overlay" wx:if="{{showEpisodeModal}}" bindtap="hideEpisodeSelector">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <view>
+          <text class="modal-title">{{dramaTitle}}</text>
+          <text class="modal-subtitle">全 {{totalEpisodes}} 集 · 每集约3分钟</text>
+        </view>
+        <icon type="clear" size="24" color="#a0a0b0" bindtap="hideEpisodeSelector"/>
+      </view>
+      
+      <scroll-view class="episode-grid scroll-hide" scroll-y="true">
+        <view 
+          class="episode-item {{item === currentEpisode ? 'active' : ''}} {{item > 5 ? 'locked' : ''}}"
+          wx:for="{{episodeList}}"
+          wx:key="*this"
+          data-episode="{{item}}"
+          bindtap="selectEpisode"
+        >
+          {{item}}
+          <icon wx:if="{{item > 5}}" type="warn" size="10" color="#666666" class="lock-icon"/>
+        </view>
+      </scroll-view>
+      
+      <view class="modal-footer">
+        <button class="unlock-btn" bindtap="goToVip">解锁全集 ¥9.9</button>
+        <button class="ad-btn">看广告解锁1集</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 设置弹窗 -->
+  <view class="modal-overlay" wx:if="{{showSettingsModal}}" bindtap="hideSettings">
+    <view class="settings-content" catchtap="stopPropagation">
+      <view class="settings-header">
+        <view class="logo-box">河</view>
+        <text class="settings-title">河马剧场</text>
+        <icon type="clear" size="20" color="#a0a0b0" bindtap="hideSettings"/>
+      </view>
+      
+      <!-- 倍速选择 -->
+      <view class="settings-section">
+        <text class="section-label">播放速度</text>
+        <view class="speed-options">
+          <view 
+            class="speed-item {{playSpeed === item ? 'active' : ''}}"
+            wx:for="{{speedOptions}}"
+            wx:key="*this"
+            data-speed="{{item}}"
+            bindtap="changeSpeed"
+          >
+            {{item}}x
+          </view>
+        </view>
+      </view>
+      
+      <!-- 画质选择 -->
+      <view class="settings-section">
+        <text class="section-label">画质选择</text>
+        <view class="quality-options">
+          <view 
+            class="quality-item {{videoQuality === '480P' ? 'active' : ''}}"
+            data-quality="480P"
+            bindtap="changeQuality"
+          >
+            <text class="quality-name">流畅</text>
+            <text class="quality-res">480P</text>
+          </view>
+          <view 
+            class="quality-item {{videoQuality === '720P' ? 'active' : ''}}"
+            data-quality="720P"
+            bindtap="changeQuality"
+          >
+            <text class="quality-name">高清</text>
+            <text class="quality-res">720P</text>
+          </view>
+          <view 
+            class="quality-item {{videoQuality === '1080P' ? 'active' : ''}}"
+            data-quality="1080P"
+            bindtap="changeQuality"
+          >
+            <text class="quality-name">超清</text>
+            <text class="quality-res">1080P</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 自动连播 -->
+      <view class="settings-section auto-play-section">
+        <text class="section-label">自动连播</text>
+        <view class="toggle-switch {{autoPlay ? 'active' : ''}}" bindtap="toggleAutoPlay">
+          <view class="toggle-thumb"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,102 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-section">
+    <view class="user-info">
+      <image class="avatar" src="https://picsum.photos/100/100?random=avatar" mode="aspectFill"/>
+      <view class="info">
+        <text class="nickname">河马用户_8829</text>
+        <text class="user-id">ID: 29384755</text>
+      </view>
+    </view>
+    <icon type="info" size="20" color="#a0a0b0" class="settings-icon"/>
+  </view>
+
+  <!-- VIP卡片 -->
+  <view class="vip-card" bindtap="goToVip">
+    <view class="vip-info">
+      <view class="vip-title">
+        <icon type="success" size="18" color="#ffcc33"/>
+        <text class="text-vip">会员中心</text>
+      </view>
+      <text class="vip-desc">开通VIP会员 畅看全站独家短剧</text>
+    </view>
+    <view class="vip-btn">
+      立即开通
+    </view>
+  </view>
+
+  <!-- 快捷功能 -->
+  <view class="quick-actions">
+    <view class="action-item">
+      <view class="action-icon blue">
+        <icon type="info" size="24" color="#ffffff"/>
+      </view>
+      <text class="action-text">观看历史</text>
+    </view>
+    <view class="action-item">
+      <view class="action-icon red">
+        <icon type="waiting" size="24" color="#ffffff"/>
+      </view>
+      <text class="action-text">我的追剧</text>
+    </view>
+    <view class="action-item">
+      <view class="action-icon green">
+        <icon type="success_no_circle" size="24" color="#ffffff"/>
+      </view>
+      <text class="action-text">离线缓存</text>
+    </view>
+    <view class="action-item">
+      <view class="action-icon yellow">
+        <icon type="warn" size="24" color="#ffffff"/>
+      </view>
+      <text class="action-text">我的钱包</text>
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="menu-list">
+    <view class="menu-item">
+      <view class="menu-left">
+        <icon type="success" size="18" color="#a0a0b0"/>
+        <text class="menu-text">看剧偏好设置</text>
+      </view>
+      <icon type="info" size="16" color="#666666"/>
+    </view>
+    <view class="menu-item">
+      <view class="menu-left">
+        <icon type="success" size="18" color="#a0a0b0"/>
+        <text class="menu-text">签到领金豆</text>
+      </view>
+      <view class="badge-tip">去完成</view>
+    </view>
+    <view class="menu-item">
+      <view class="menu-left">
+        <icon type="success" size="18" color="#a0a0b0"/>
+        <text class="menu-text">邀请好友领会员</text>
+      </view>
+      <icon type="info" size="16" color="#666666"/>
+    </view>
+    <view class="menu-item">
+      <view class="menu-left">
+        <icon type="success" size="18" color="#a0a0b0"/>
+        <text class="menu-text">在线客服</text>
+      </view>
+      <icon type="info" size="16" color="#666666"/>
+    </view>
+  </view>
+
+  <!-- 追剧/历史列表（示例） -->
+  <view class="my-list" wx:if="{{showList}}">
+    <view class="list-header">
+      <text class="list-title">我的追剧</text>
+      <text class="list-more">更多 ></text>
+    </view>
+    <scroll-view class="list-scroll" scroll-x="true">
+      <view class="list-item" wx:for="{{favoriteList}}" wx:key="id" bindtap="goToPlayer" data-drama="{{item}}">
+        <image class="list-poster" src="{{item.cover}}" mode="aspectFill"/>
+        <text class="list-title">{{item.title}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

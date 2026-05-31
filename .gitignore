@@ -1,0 +1,11 @@
+# 微信小程序
+project.private.config.json
+.DS_Store
+node_modules
+miniprogram_npm
+npm-debug.log
+
+# 其他
+*.log
+temp/
+tmp/

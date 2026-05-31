@@ -1,0 +1,517 @@
+/* pages/player/player.wxss */
+.player-container {
+  height: 100vh;
+  width: 100vw;
+  background-color: #000000;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-area {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.video-player {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.bg-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, transparent 20%, transparent 80%, rgba(0,0,0,0.8) 100%);
+}
+
+/* 顶部导航栏 */
+.top-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 44px 16px 16px;
+  z-index: 10;
+  transition: opacity 0.3s;
+}
+
+.nav-left, .nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.nav-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.drama-name {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.vip-badge {
+  background: linear-gradient(135deg, #ffe27d 0%, #ffcc33 100%);
+  color: #000000;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-weight: bold;
+}
+
+.episode-info {
+  font-size: 12px;
+  color: #cccccc;
+}
+
+/* 右侧互动按钮 */
+.right-actions {
+  position: absolute;
+  right: 16px;
+  bottom: 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  z-index: 10;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-text {
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* 底部控制栏 */
+.bottom-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+  z-index: 10;
+  transition: opacity 0.3s;
+}
+
+.progress-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.time-text {
+  font-size: 10px;
+  color: #cccccc;
+  width: 40px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 4px;
+  background-color: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  position: relative;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: #f97316;
+  border-radius: 2px;
+}
+
+.progress-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.control-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.control-btn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow-icon {
+  font-size: 36px;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.prev-btn .arrow-icon {
+  margin-left: -4px;
+}
+
+.next-btn .arrow-icon {
+  margin-right: -4px;
+}
+
+.play-btn {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  backdrop-filter: blur(4px);
+}
+
+.play-icon, .pause-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-triangle {
+  font-size: 24px;
+  color: #ffffff;
+  margin-left: 4px;
+}
+
+.pause-bar {
+  font-size: 28px;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.pause-icon .pause-bar:first-child {
+  margin-right: 4px;
+}
+
+.speed-text {
+  font-size: 14px;
+  background-color: rgba(255,255,255,0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.episode-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, #ff6b35 0%, #f97316 100%);
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.episode-text {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* 自动播放提示 */
+.auto-play-indicator {
+  position: absolute;
+  top: 80px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+  padding: 4px 8px;
+  border-radius: 4px;
+  z-index: 10;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.auto-play-text {
+  font-size: 10px;
+}
+
+/* 弹窗 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.7);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-content {
+  width: 100%;
+  max-height: 70vh;
+  background-color: #23233d;
+  border-radius: 24px 24px 0 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.modal-title {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.modal-subtitle {
+  display: block;
+  font-size: 12px;
+  color: #a0a0b0;
+}
+
+.episode-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+
+.episode-item {
+  aspect-ratio: 1;
+  background-color: #2d2d44;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  position: relative;
+}
+
+.episode-item.active {
+  background-color: #f97316;
+  border: 2px solid rgba(255,255,255,0.2);
+}
+
+.episode-item.locked {
+  color: #666666;
+}
+
+.lock-icon {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 12px;
+}
+
+.unlock-btn, .ad-btn {
+  flex: 1;
+  height: 44px;
+  line-height: 44px;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+}
+
+.unlock-btn {
+  background: linear-gradient(135deg, #ff6b35 0%, #f97316 100%);
+  color: #ffffff;
+}
+
+.ad-btn {
+  background-color: rgba(255,255,255,0.1);
+  color: #ffffff;
+}
+
+/* 设置弹窗 */
+.settings-content {
+  width: 80%;
+  max-width: 320px;
+  background-color: #23233d;
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: auto;
+  margin-top: 120px;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.logo-box {
+  width: 32px;
+  height: 32px;
+  background-color: #f97316;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.settings-title {
+  font-weight: bold;
+  flex: 1;
+}
+
+.settings-section {
+  margin-bottom: 24px;
+}
+
+.section-label {
+  display: block;
+  font-size: 12px;
+  color: #a0a0b0;
+  margin-bottom: 12px;
+}
+
+.speed-options {
+  display: flex;
+  gap: 8px;
+}
+
+.speed-item {
+  flex: 1;
+  background-color: #2d2d44;
+  padding: 8px 0;
+  text-align: center;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.speed-item.active {
+  background-color: #f97316;
+  font-weight: bold;
+}
+
+.quality-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.quality-item {
+  background-color: #2d2d44;
+  padding: 12px 8px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.quality-item.active {
+  background-color: rgba(249, 115, 22, 0.2);
+  border: 1px solid rgba(249, 115, 22, 0.5);
+}
+
+.quality-item.active .quality-name {
+  color: #f97316;
+}
+
+.quality-name {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.quality-res {
+  font-size: 10px;
+  color: #a0a0b0;
+}
+
+.quality-item.active .quality-res {
+  color: rgba(249, 115, 22, 0.7);
+}
+
+.auto-play-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.toggle-switch {
+  width: 40px;
+  height: 20px;
+  background-color: #2d2d44;
+  border-radius: 10px;
+  position: relative;
+  padding: 2px;
+  transition: background-color 0.3s;
+}
+
+.toggle-switch.active {
+  background-color: #f97316;
+}
+
+.toggle-thumb {
+  width: 16px;
+  height: 16px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: left 0.3s;
+}
+
+.toggle-switch.active .toggle-thumb {
+  left: 22px;
+}

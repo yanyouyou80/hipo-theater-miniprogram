@@ -1,0 +1,44 @@
+/* pages/settings/settings.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #1a1a2e;
+  padding: 16px;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 14px;
+  color: #a0a0b0;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #23233d;
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.setting-item:first-child {
+  border-radius: 12px 12px 0 0;
+}
+
+.setting-item:last-child {
+  border-radius: 0 0 12px 12px;
+  border-bottom: none;
+}
+
+.setting-name {
+  font-size: 14px;
+}
+
+.setting-value {
+  font-size: 13px;
+  color: #a0a0b0;
+}

@@ -1,0 +1,65 @@
+/* pages/favorite/favorite.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #1a1a2e;
+  padding: 16px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 100px;
+  gap: 16px;
+}
+
+.empty-text {
+  font-size: 16px;
+  color: #a0a0b0;
+}
+
+.empty-hint {
+  font-size: 13px;
+  color: #666666;
+}
+
+.favorite-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.drama-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #23233d;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.poster {
+  width: 80px;
+  height: 112px;
+  border-radius: 8px;
+  background-color: #2d2d44;
+  flex-shrink: 0;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.desc {
+  font-size: 12px;
+  color: #a0a0b0;
+}

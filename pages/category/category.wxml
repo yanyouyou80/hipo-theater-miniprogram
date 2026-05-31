@@ -1,0 +1,87 @@
+<!--pages/category/category.wxml-->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <icon type="search" size="16" color="#a0a0b0"/>
+      <input class="input" placeholder="搜索剧名、主演..." placeholder-class="placeholder" value="{{searchText}}" bindinput="onSearchInput"/>
+    </view>
+    <text class="cancel-btn" wx:if="{{showSearch}}" bindtap="cancelSearch">取消</text>
+  </view>
+
+  <!-- 最近搜索 -->
+  <view class="recent-search" wx:if="{{!showSearch && recentSearches.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">最近搜索</text>
+      <icon type="clear" size="16" color="#a0a0b0" bindtap="clearRecentSearches"/>
+    </view>
+    <view class="tags">
+      <text class="tag" wx:for="{{recentSearches}}" wx:key="*this" bindtap="searchTag" data-text="{{item}}">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 热门搜索 -->
+  <view class="hot-search" wx:if="{{!showSearch}}">
+    <view class="section-header">
+      <text class="section-title">热门搜索</text>
+    </view>
+    <view class="tags">
+      <text class="tag hot" wx:for="{{hotSearches}}" wx:key="*this" bindtap="searchTag" data-text="{{item}}">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 搜索结果/分类内容 -->
+  <view class="content" wx:if="{{showSearch || showCategory}}">
+    <!-- 排序 -->
+    <view class="sort-bar" wx:if="{{dramaList.length > 0}}">
+      <text class="section-title">全部剧集</text>
+      <view class="sort-options">
+        <text class="sort-option {{currentSort === 'hot' ? 'active' : ''}}" bindtap="changeSort" data-sort="hot">最热</text>
+        <text class="sort-option {{currentSort === 'new' ? 'active' : ''}}" bindtap="changeSort" data-sort="new">最新</text>
+        <text class="sort-option {{currentSort === 'rating' ? 'active' : ''}}" bindtap="changeSort" data-sort="rating">评分</text>
+      </view>
+    </view>
+
+    <!-- 剧集网格 -->
+    <view class="drama-grid">
+      <view class="drama-item" wx:for="{{dramaList}}" wx:key="id" bindtap="goToPlayer" data-drama="{{item}}">
+        <view class="poster-wrapper">
+          <image class="poster" src="{{item.cover}}" mode="aspectFill" lazy-load="true"/>
+          <view class="rating-badge" wx:if="{{item.rating}}">{{item.rating}}</view>
+          <view class="vip-badge" wx:if="{{item.isVip}}">VIP</view>
+        </view>
+        <text class="title">{{item.title}}</text>
+        <text class="info">{{item.episodeInfo}} · {{item.category}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类页面（默认显示） -->
+  <view class="category-content" wx:if="{{!showSearch && !showCategory}}">
+    <scroll-view class="category-list" scroll-y="true">
+      <view 
+        class="category-item {{currentCategory === index ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="index"
+        bindtap="selectCategory"
+        data-index="{{index}}"
+      >
+        {{item.name}}
+      </view>
+    </scroll-view>
+
+    <view class="category-dramas">
+      <view class="drama-grid">
+        <view class="drama-item" wx:for="{{currentCategoryDramas}}" wx:key="id" bindtap="goToPlayer" data-drama="{{item}}">
+          <view class="poster-wrapper">
+            <image class="poster" src="{{item.cover}}" mode="aspectFill" lazy-load="true"/>
+            <view class="rating-badge" wx:if="{{item.rating}}">{{item.rating}}</view>
+            <view class="vip-badge" wx:if="{{item.isVip}}">VIP</view>
+          </view>
+          <text class="title">{{item.title}}</text>
+          <text class="info">{{item.episodeInfo}} · {{item.category}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
