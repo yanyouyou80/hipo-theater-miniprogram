@@ -27,7 +27,9 @@ Page({
     controlTimer: null,
     videoSrc: '',
     videoContext: null,
-    videoDuration: 180
+    videoDuration: 180,
+    isDragging: false,
+    savedProgressTime: null
   },
 
   onLoad(options) {
@@ -42,16 +44,26 @@ Page({
     // 检查是否已收藏
     const isFavorited = app.isFavorite(id);
     
+    // 读取保存的播放进度
+    const savedProgress = this.getSavedProgress(id);
+    
     this.setData({
       dramaId: id,
       dramaTitle: decodeURIComponent(title || '短剧'),
       dramaCover: decodeURIComponent(cover || ''),
       episodeList: episodeList,
-      isFavorited: isFavorited
+      isFavorited: isFavorited,
+      progressPercent: savedProgress.percent || 0,
+      currentTime: savedProgress.time || '00:00'
     });
     
     // 初始化视频
     this.initVideo();
+    
+    // 如果有保存的进度，跳转到该位置
+    if (savedProgress.percent > 0 && savedProgress.time) {
+      this.setData({ savedProgressTime: savedProgress.timeSeconds });
+    }
     
     // 自动隐藏控制栏
     this.startControlTimer();
@@ -61,6 +73,14 @@ Page({
     // 创建视频上下文
     const videoContext = wx.createVideoContext('dramaVideo', this);
     this.setData({ videoContext });
+    
+    // 如果有保存的播放进度，跳转到该位置
+    const { savedProgressTime } = this.data;
+    if (savedProgressTime && savedProgressTime > 0) {
+      setTimeout(() => {
+        videoContext.seek(savedProgressTime);
+      }, 500);
+    }
   },
 
   onUnload() {
@@ -164,6 +184,9 @@ Page({
       progressPercent: progressPercent,
       videoDuration: durationFixed
     });
+    
+    // 保存播放进度（每3秒保存一次）
+    this.saveProgress(currentTime, durationFixed);
   },
 
   // 视频播放结束
@@ -343,5 +366,103 @@ Page({
   // 阻止事件冒泡
   stopPropagation() {
     // 空函数，用于阻止事件冒泡
+  },
+
+  // 点击进度条跳转
+  onProgressTap(e) {
+    const { videoContext, videoDuration } = this.data;
+    if (!videoContext || !videoDuration) return;
+    
+    const touch = e.touches ? e.touches[0] : e.detail;
+    const query = wx.createSelectorQuery();
+    query.select('.progress-track').boundingClientRect((rect) => {
+      if (!rect) return;
+      const x = touch.clientX || touch.x || touch.detail.x;
+      const percent = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+      const targetTime = percent * videoDuration;
+      videoContext.seek(targetTime);
+    }).exec();
+  },
+
+  // 触摸开始
+  onProgressTouchStart(e) {
+    const { videoContext } = this.data;
+    if (videoContext) {
+      videoContext.pause();
+    }
+    this.setData({ isDragging: true });
+  },
+
+  // 触摸移动
+  onProgressTouchMove(e) {
+    if (!this.data.isDragging) return;
+    
+    const { videoDuration } = this.data;
+    if (!videoDuration) return;
+    
+    const touch = e.touches[0];
+    const query = wx.createSelectorQuery();
+    query.select('.progress-track').boundingClientRect((rect) => {
+      if (!rect) return;
+      const percent = Math.max(0, Math.min(1, (touch.clientX - rect.left) / rect.width));
+      const targetTime = percent * videoDuration;
+      this.setData({
+        progressPercent: percent * 100,
+        currentTime: this.formatTime(targetTime)
+      });
+    }).exec();
+  },
+
+  // 触摸结束
+  onProgressTouchEnd() {
+    const { videoContext, videoDuration, progressPercent } = this.data;
+    if (!videoContext || !videoDuration) return;
+    
+    const targetTime = (progressPercent / 100) * videoDuration;
+    videoContext.seek(targetTime);
+    
+    if (this.data.isPlaying) {
+      videoContext.play();
+    }
+    
+    this.setData({ isDragging: false });
+  },
+
+  // 获取保存的播放进度
+  getSavedProgress(dramaId) {
+    try {
+      const saved = wx.getStorageSync(`drama_progress_${dramaId}`);
+      if (saved) {
+        return JSON.parse(saved);
+      }
+    } catch (e) {
+      console.error('读取播放进度失败:', e);
+    }
+    return { percent: 0, time: '00:00', timeSeconds: 0 };
+  },
+
+  // 保存播放进度
+  saveProgress(currentTime, duration) {
+    const { dramaId, currentEpisode } = this.data;
+    // 每3秒保存一次
+    if (this.lastSaveTime && (Date.now() - this.lastSaveTime) < 3000) {
+      return;
+    }
+    
+    const percent = (currentTime / duration) * 100;
+    const progress = {
+      percent: percent,
+      time: this.formatTime(currentTime),
+      timeSeconds: currentTime,
+      episode: currentEpisode,
+      savedAt: Date.now()
+    };
+    
+    try {
+      wx.setStorageSync(`drama_progress_${dramaId}`, JSON.stringify(progress));
+      this.lastSaveTime = Date.now();
+    } catch (e) {
+      console.error('保存播放进度失败:', e);
+    }
   }
 });

@@ -64,7 +64,11 @@
       <!-- 进度条 -->
       <view class="progress-bar">
         <text class="time-text">{{currentTime}}</text>
-        <view class="progress-track">
+        <view class="progress-track" 
+              bindtap="onProgressTap"
+              bindtouchstart="onProgressTouchStart"
+              bindtouchmove="onProgressTouchMove"
+              bindtouchend="onProgressTouchEnd">
           <view class="progress-fill" style="width: {{progressPercent}}%"></view>
           <view class="progress-thumb" style="left: {{progressPercent}}%"></view>
         </view>
