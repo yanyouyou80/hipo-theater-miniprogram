@@ -29,7 +29,10 @@ Page({
     videoContext: null,
     videoDuration: 180,
     isDragging: false,
-    savedProgressTime: null
+    savedProgressTime: null,
+    isSpeedBoosting: false,
+    longPressTimer: null,
+    touchStartY: 0
   },
 
   onLoad(options) {
@@ -87,8 +90,75 @@ Page({
     if (this.data.controlTimer) {
       clearTimeout(this.data.controlTimer);
     }
+    if (this.data.longPressTimer) {
+      clearTimeout(this.data.longPressTimer);
+    }
     if (this.data.videoContext) {
       this.data.videoContext.pause();
+    }
+  },
+  
+  // 触摸开始
+  onTouchStart(e) {
+    this.setData({ touchStartY: e.touches[0].clientY });
+  },
+  
+  // 触摸移动
+  onTouchMove(e) {
+    // 可以检测下滑手势
+  },
+  
+  // 触摸结束
+  onTouchEnd(e) {
+    // 长按结束后恢复速度
+    if (this.data.isSpeedBoosting) {
+      this.restoreOriginalSpeed();
+    }
+  },
+  
+  // 长按开始 - 2秒后激活2倍速
+  onLongPressStart(e) {
+    // 开始播放后一秒激活2倍速
+    const timer = setTimeout(() => {
+      this.activateSpeedBoost();
+    }, 1000);
+    
+    this.setData({ longPressTimer: timer });
+  },
+  
+  // 激活2倍速
+  activateSpeedBoost() {
+    const { videoContext, playSpeed } = this.data;
+    
+    // 保存原速度
+    this.setData({ 
+      isSpeedBoosting: true,
+      originalSpeed: playSpeed
+    });
+    
+    // 切换到2倍速
+    if (videoContext) {
+      videoContext.playbackRate(2.0);
+    }
+    this.setData({ playSpeed: 2.0 });
+  },
+  
+  // 恢复原速度
+  restoreOriginalSpeed() {
+    const { videoContext, originalSpeed } = this.data;
+    
+    if (videoContext) {
+      videoContext.playbackRate(originalSpeed || 1.0);
+    }
+    this.setData({ 
+      playSpeed: originalSpeed || 1.0,
+      isSpeedBoosting: false
+    });
+    
+    // 清除计时器
+    if (this.data.longPressTimer) {
+      clearTimeout(this.data.longPressTimer);
+      this.setData({ longPressTimer: null });
     }
   },
 
@@ -218,11 +288,18 @@ Page({
   prevEpisode() {
     if (this.data.currentEpisode > 1) {
       const newEpisode = this.data.currentEpisode - 1;
+      const { videoContext } = this.data;
       this.setData({
         currentEpisode: newEpisode,
         progressPercent: 0,
         currentTime: '00:00'
       });
+      
+      // 让视频真正跳转到0秒
+      if (videoContext) {
+        videoContext.seek(0);
+      }
+      
       // 这里可以根据新剧集加载对应的视频地址
       // this.loadVideoForEpisode(newEpisode);
     } else {
@@ -239,11 +316,18 @@ Page({
   nextEpisode() {
     if (this.data.currentEpisode < this.data.totalEpisodes) {
       const newEpisode = this.data.currentEpisode + 1;
+      const { videoContext } = this.data;
       this.setData({
         currentEpisode: newEpisode,
         progressPercent: 0,
         currentTime: '00:00'
       });
+      
+      // 让视频真正跳转到0秒
+      if (videoContext) {
+        videoContext.seek(0);
+      }
+      
       // 这里可以根据新剧集加载对应的视频地址
       // this.loadVideoForEpisode(newEpisode);
     }
@@ -314,12 +398,18 @@ Page({
       return;
     }
     
+    const { videoContext } = this.data;
     this.setData({
       currentEpisode: episode,
       showEpisodeModal: false,
       progressPercent: 0,
       currentTime: '00:00'
     });
+    
+    // 让视频真正跳转到0秒
+    if (videoContext) {
+      videoContext.seek(0);
+    }
   },
 
   // 显示设置
@@ -340,6 +430,20 @@ Page({
       videoContext.playbackRate(speed);
     }
     this.setData({ playSpeed: speed });
+  },
+
+  // 循环切换速度
+  cycleSpeed() {
+    const speeds = [0.75, 1.0, 1.5, 2.0];
+    const currentIndex = speeds.indexOf(this.data.playSpeed);
+    const nextIndex = (currentIndex + 1) % speeds.length;
+    const newSpeed = speeds[nextIndex];
+    
+    const { videoContext } = this.data;
+    if (videoContext) {
+      videoContext.playbackRate(newSpeed);
+    }
+    this.setData({ playSpeed: newSpeed });
   },
 
   // 改变画质

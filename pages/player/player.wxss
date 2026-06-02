@@ -120,23 +120,85 @@
   margin-top: 4px;
 }
 
-/* 底部控制栏 */
-.bottom-controls {
+/* 进度条（始终可见） */
+.progress-always {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 16px;
+  padding: 16px 16px 0;
   background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
   z-index: 10;
-  transition: opacity 0.3s;
 }
 
 .progress-bar {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 0;
+}
+
+/* 居中继续图标 - 抖音风格 */
+.center-pause-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 8;
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  pointer-events: none;
+}
+
+.play-triangle {
+  width: 0;
+  height: 0;
+  border-top: 18px solid transparent;
+  border-bottom: 18px solid transparent;
+  border-left: 28px solid rgba(255, 255, 255, 0.9);
+  margin-left: 6px;
+}
+
+/* 长按加速提示 */
+.speed-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  z-index: 12;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 20px 32px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+}
+
+.speed-hint-icon {
+  font-size: 48px;
+}
+
+.speed-hint-text {
+  font-size: 18px;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.speed-hint-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 底部控制栏（仅暂停时显示） */
+.bottom-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 24px 16px;
+  z-index: 10;
+  transition: opacity 0.3s;
 }
 
 .time-text {
@@ -176,116 +238,72 @@
 .control-buttons {
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
 }
 
 .control-btn {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.arrow-icon {
-  font-size: 36px;
-  font-weight: bold;
-  color: #ffffff;
-  line-height: 1;
-}
-
-.prev-btn .arrow-icon {
-  margin-left: -4px;
-}
-
-.next-btn .arrow-icon {
-  margin-right: -4px;
-}
-
-.play-btn {
-  width: 56px;
-  height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(255, 255, 255, 0.15);
-  border-radius: 50%;
-  backdrop-filter: blur(4px);
-}
-
-.play-icon, .pause-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.play-triangle {
-  font-size: 24px;
-  color: #ffffff;
-  margin-left: 4px;
-}
-
-.pause-bar {
-  font-size: 28px;
-  color: #ffffff;
-  line-height: 1;
-}
-
-.pause-icon .pause-bar:first-child {
-  margin-right: 4px;
-}
-
-.speed-text {
-  font-size: 14px;
-  background-color: rgba(255,255,255,0.1);
-  padding: 4px 8px;
-  border-radius: 4px;
-}
-
-.episode-btn {
   display: flex;
   align-items: center;
   gap: 4px;
-  background: linear-gradient(135deg, #ff6b35 0%, #f97316 100%);
-  padding: 6px 12px;
+  padding: 8px 16px;
+  background-color: rgba(255,255,255,0.1);
   border-radius: 20px;
 }
 
-.episode-text {
-  font-size: 12px;
+.arrow-icon {
+  font-size: 24px;
   font-weight: bold;
+  color: #ffffff;
+  line-height: 1;
 }
 
-/* 自动播放提示 */
-.auto-play-indicator {
-  position: absolute;
-  top: 80px;
-  right: 16px;
+.arrow-label {
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.prev-btn .arrow-icon {
+  margin-right: 4px;
+}
+
+.next-btn .arrow-label {
+  margin-right: 4px;
+}
+
+.episode-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 20px;
+  background: linear-gradient(135deg, #ff6b35 0%, #f97316 100%);
+  border-radius: 20px;
+}
+
+.episode-selector-text {
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.episode-selector-num {
+  font-size: 10px;
+  color: rgba(255,255,255,0.8);
+}
+
+.speed-btn {
   display: flex;
   align-items: center;
-  gap: 4px;
-  background-color: rgba(0,0,0,0.4);
-  backdrop-filter: blur(4px);
-  padding: 4px 8px;
-  border-radius: 4px;
-  z-index: 10;
+  justify-content: center;
+  padding: 8px 12px;
+  background-color: rgba(255,255,255,0.15);
+  border-radius: 16px;
+  margin-left: 12px;
 }
 
-.pulse-dot {
-  width: 6px;
-  height: 6px;
-  background-color: #22c55e;
-  border-radius: 50%;
-  animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-.auto-play-text {
-  font-size: 10px;
+.speed-btn-text {
+  font-size: 12px;
+  color: #ffffff;
+  font-weight: bold;
 }
 
 /* 弹窗 */

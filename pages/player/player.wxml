@@ -1,7 +1,14 @@
 <!--pages/player/player.wxml-->
 <view class="player-container">
   <!-- 视频播放区域 -->
-  <view class="video-area" bindtap="toggleControls">
+  <view 
+    class="video-area" 
+    bindtap="toggleControls"
+    bindlongpress="onLongPressStart"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+  >
     <!-- 真实视频组件 -->
     <video
       id="dramaVideo"
@@ -59,9 +66,8 @@
       </view>
     </view>
     
-    <!-- 底部控制栏 -->
-    <view class="bottom-controls" style="opacity: {{showControls ? 1 : 0}}">
-      <!-- 进度条 -->
+    <!-- 进度条（始终可见） -->
+    <view class="progress-always">
       <view class="progress-bar">
         <text class="time-text">{{currentTime}}</text>
         <view class="progress-track" 
@@ -74,39 +80,43 @@
         </view>
         <text class="time-text">{{totalTime}}</text>
       </view>
-      
+    </view>
+    
+    <!-- 居中继续图标（仅暂停时显示） -->
+    <view class="center-pause-icon" style="opacity: {{isPlaying ? 0 : 1}}; transform: translate(-50%, -50%) scale({{isPlaying ? 1.2 : 1}})">
+      <view class="play-triangle"></view>
+    </view>
+    
+    <!-- 长按加速提示（仅加速状态时显示） -->
+    <view class="speed-hint" style="opacity: {{isSpeedBoosting ? 1 : 0}}; transform: translate(-50%, -50%) scale({{isSpeedBoosting ? 1 : 0.8}})">
+      <text class="speed-hint-icon">⏩</text>
+      <text class="speed-hint-text">已切换2倍速</text>
+      <text class="speed-hint-sub">松手恢复</text>
+    </view>
+    
+    <!-- 底部控制栏（仅暂停时显示） -->
+    <view class="bottom-controls" style="opacity: {{isPlaying ? 0 : 1}}">
       <!-- 控制按钮 -->
       <view class="control-buttons">
         <view class="control-btn prev-btn" bindtap="prevEpisode">
           <text class="arrow-icon">‹</text>
+          <text class="arrow-label">上一集</text>
         </view>
-        <view class="play-btn" bindtap="togglePlay">
-          <view class="play-icon" wx:if="{{!isPlaying}}">
-            <text class="play-triangle">▶</text>
-          </view>
-          <view class="pause-icon" wx:else>
-            <text class="pause-bar">❚</text>
-            <text class="pause-bar">❚</text>
-          </view>
+        <view class="episode-selector" bindtap="showEpisodeSelector">
+          <text class="episode-selector-text">选集</text>
+          <text class="episode-selector-num">{{currentEpisode}}/{{totalEpisodes}}</text>
         </view>
         <view class="control-btn next-btn" bindtap="nextEpisode">
+          <text class="arrow-label">下一集</text>
           <text class="arrow-icon">›</text>
         </view>
-        <view class="control-btn" style="margin-left: auto;" bindtap="showSettings">
-          <text class="speed-text">{{playSpeed}}x</text>
-        </view>
-        <view class="episode-btn" bindtap="showEpisodeSelector">
-          <icon type="list" size="16" color="#ffffff"/>
-          <text class="episode-text">选集</text>
+        <view class="speed-btn" bindtap="cycleSpeed">
+          <text class="speed-btn-text">{{playSpeed}}x</text>
         </view>
       </view>
     </view>
     
-    <!-- 自动播放提示 -->
-    <view class="auto-play-indicator">
-      <view class="pulse-dot"></view>
-      <text class="auto-play-text">自动播放中</text>
-    </view>
+
   </view>
   
   <!-- 选集弹窗 -->
