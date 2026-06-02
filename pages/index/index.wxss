@@ -200,6 +200,12 @@
   align-items: center;
 }
 
+.action-icon {
+  font-size: 24px;
+  color: #ffffff;
+  line-height: 1;
+}
+
 .action-count {
   font-size: 10px;
   margin-top: 2px;

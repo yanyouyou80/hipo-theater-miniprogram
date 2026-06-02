@@ -77,11 +77,11 @@
           </view>
           <view class="poster-actions">
             <view class="action-item">
-              <icon type="waiting" size="28" color="#ffffff"/>
+              <text class="action-icon">🤍</text>
               <text class="action-count">{{item.likeCount}}</text>
             </view>
             <view class="action-item">
-              <icon type="success_no_circle" size="28" color="#ffffff"/>
+              <text class="action-icon">☆</text>
               <text class="action-count">{{item.starCount}}</text>
             </view>
           </view>
