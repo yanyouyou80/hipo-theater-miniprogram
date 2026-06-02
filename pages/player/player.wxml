@@ -46,15 +46,15 @@
     <!-- 右侧互动按钮 -->
     <view class="right-actions">
       <view class="action-btn" bindtap="toggleLike">
-        <icon type="{{isLiked ? 'success' : 'waiting'}}" size="28" color="{{isLiked ? '#f97316' : '#ffffff'}}"/>
+        <text class="action-icon {{isLiked ? 'active' : ''}}">{{isLiked ? '❤️' : '🤍'}}</text>
         <text class="action-text">{{likeCount}}</text>
       </view>
       <view class="action-btn" bindtap="toggleFavorite">
-        <icon type="{{isFavorited ? 'success' : 'success_no_circle'}}" size="28" color="{{isFavorited ? '#f97316' : '#ffffff'}}"/>
+        <text class="action-icon {{isFavorited ? 'active' : ''}}">{{isFavorited ? '★' : '☆'}}</text>
         <text class="action-text">{{starCount}}</text>
       </view>
       <view class="action-btn" bindtap="share">
-        <icon type="warn" size="26" color="#ffffff"/>
+        <text class="action-icon share-icon">↗</text>
         <text class="action-text">分享</text>
       </view>
     </view>

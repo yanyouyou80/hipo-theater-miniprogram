@@ -100,6 +100,21 @@
   align-items: center;
 }
 
+.action-icon {
+  font-size: 28px;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.action-icon.active {
+  color: #f97316;
+}
+
+.share-icon {
+  font-size: 26px;
+  font-weight: bold;
+}
+
 .action-text {
   font-size: 10px;
   margin-top: 4px;
